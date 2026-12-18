@@ -22,7 +22,7 @@ jobs:
           brew install --cask mingo023/tap/zoes
           test -d /Applications/Zoes.app
           spctl -a -vv /Applications/Zoes.app
-          zoes --version
+          test "$(readlink "$(command -v zoes)")" = /Applications/Zoes.app/Contents/Library/Helpers/AnywhereDaemon.app/Contents/MacOS/pocketd
 
       - name: Audit
         run: |
