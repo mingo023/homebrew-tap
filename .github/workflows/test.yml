@@ -40,11 +40,14 @@ jobs:
           brew style mingo023/tap
           brew audit --cask --strict --online mingo023/tap/zoes
 
+      # Not `open`: with no one to click, the first-launch Gatekeeper prompt hangs it. spctl above already checked the signature.
       - name: Open
+        timeout-minutes: 3
         run: |
-          open /Applications/Zoes.app
-          sleep 15
-          pgrep -fl Zoes.app/Contents/MacOS/pocket-desktop
+          /Applications/Zoes.app/Contents/MacOS/pocket-desktop > "$RUNNER_TEMP/zoes.log" 2>&1 &
+          sleep 20
+          kill -0 $! || { cat "$RUNNER_TEMP/zoes.log"; exit 1; }
+          kill $!
 
       - name: Uninstall with zap
         run: |
