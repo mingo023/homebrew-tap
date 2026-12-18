@@ -32,7 +32,9 @@ jobs:
           grep -q '^usage: zoes ' < <(zoes 2>&1)
           /Applications/Zoes.app/Contents/Library/Helpers/AnywhereDaemon.app/Contents/MacOS/pocketd skill install
 
+      # Intel runners can't link the shellcheck that brew style installs; the cask is the same file on both.
       - name: Audit
+        if: matrix.os == 'macos-15'
         run: |
           brew trust mingo023/tap
           brew style mingo023/tap
