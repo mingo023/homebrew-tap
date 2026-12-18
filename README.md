@@ -4,7 +4,7 @@
 brew install --cask mingo023/tap/zoes
 ```
 
-This installs [Zoes](https://zoes.dev) into `/Applications` and puts the `zoes` command on your `PATH`. The app updates itself; `brew upgrade` leaves it alone unless you pass `--greedy`.
+This installs [Zoes](https://zoes.dev) into `/Applications` and puts the `zoes` command on your `PATH`. Using the full name also trusts this cask, which Homebrew 6 requires for a tap outside Homebrew. The app updates itself; `brew upgrade` leaves it alone unless you pass `--greedy`.
 
 `brew uninstall --cask zoes` removes the app. `--zap` also deletes `~/.zoes`, which holds your projects, settings and Zoes worktrees.
 

@@ -16,17 +16,19 @@ jobs:
       - name: Tap this checkout
         run: brew tap mingo023/tap "$GITHUB_WORKSPACE"
 
-      - name: Audit
-        run: |
-          brew style mingo023/tap
-          brew audit --cask --strict --online mingo023/tap/zoes
-
+      # Before any trust: the fully qualified name must work on its own, as users run it.
       - name: Install
         run: |
           brew install --cask mingo023/tap/zoes
           test -d /Applications/Zoes.app
           spctl -a -vv /Applications/Zoes.app
           zoes --version
+
+      - name: Audit
+        run: |
+          brew trust mingo023/tap
+          brew style mingo023/tap
+          brew audit --cask --strict --online mingo023/tap/zoes
 
       - name: Open
         run: |
@@ -38,5 +40,5 @@ jobs:
         run: |
           brew uninstall --cask --zap zoes
           test ! -e /Applications/Zoes.app
-          ! command -v zoes
+          test ! -e "$(brew --prefix)/bin/zoes"
           test ! -e ~/.zoes
