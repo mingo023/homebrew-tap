@@ -1,0 +1,11 @@
+# Homebrew tap for Zoes
+
+```sh
+brew install --cask mingo023/tap/zoes
+```
+
+This installs [Zoes](https://zoes.dev) into `/Applications` and puts the `zoes` command on your `PATH`. The app updates itself; `brew upgrade` leaves it alone unless you pass `--greedy`.
+
+`brew uninstall --cask zoes` removes the app. `--zap` also deletes `~/.zoes`, which holds your projects, settings and Zoes worktrees.
+
+A workflow moves the cask to each new Zoes release within the hour.

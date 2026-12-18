@@ -1,0 +1,42 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  zoes:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tap this checkout
+        run: brew tap mingo023/tap "$GITHUB_WORKSPACE"
+
+      - name: Audit
+        run: |
+          brew style mingo023/tap
+          brew audit --cask --strict --online mingo023/tap/zoes
+
+      - name: Install
+        run: |
+          brew install --cask mingo023/tap/zoes
+          test -d /Applications/Zoes.app
+          spctl -a -vv /Applications/Zoes.app
+          zoes --version
+
+      - name: Open
+        run: |
+          open /Applications/Zoes.app
+          sleep 15
+          pgrep -fl Zoes.app/Contents/MacOS/pocket-desktop
+
+      - name: Uninstall with zap
+        run: |
+          brew uninstall --cask --zap zoes
+          test ! -e /Applications/Zoes.app
+          ! command -v zoes
+          test ! -e ~/.zoes
