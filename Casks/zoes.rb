@@ -1,6 +1,6 @@
 cask "zoes" do
-  version "0.1.98"
-  sha256 "9b26d6dcb414e87f9fb558b08a19b78a0d09cca92040bdc5144b9e590eb04d8f"
+  version "0.1.99"
+  sha256 "80e093ecb13b7041907e21cea77780faf921c36a272ffe26628fe92459c0b123"
 
   url "https://github.com/mingo023/zoes/releases/download/v#{version}/Zoes.dmg",
       verified: "github.com/mingo023/zoes/"
