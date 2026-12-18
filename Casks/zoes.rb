@@ -32,6 +32,6 @@ cask "zoes" do
 
   caveats <<~EOS
     To teach Claude Code and Codex the zoes command, run:
-      zoes skill install
+      /Applications/Zoes.app/Contents/Library/Helpers/AnywhereDaemon.app/Contents/MacOS/pocketd skill install
   EOS
 end

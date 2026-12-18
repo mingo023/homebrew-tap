@@ -30,6 +30,7 @@ jobs:
           spctl -a -vv /Applications/Zoes.app
           test "$(readlink "$(command -v zoes)")" = /Applications/Zoes.app/Contents/Library/Helpers/AnywhereDaemon.app/Contents/MacOS/pocketd
           grep -q '^usage: zoes ' < <(zoes 2>&1)
+          /Applications/Zoes.app/Contents/Library/Helpers/AnywhereDaemon.app/Contents/MacOS/pocketd skill install
 
       - name: Audit
         run: |
