@@ -8,6 +8,8 @@ on:
 jobs:
   zoes:
     runs-on: macos-15
+    env:
+      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
