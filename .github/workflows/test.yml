@@ -20,12 +20,12 @@ jobs:
           fetch-depth: 0
 
       - name: Tap this checkout
-        run: brew tap mingo023/tap "$GITHUB_WORKSPACE"
+        run: brew tap usezoes/tap "$GITHUB_WORKSPACE"
 
       # Before any trust: the fully qualified name must work on its own, as users run it.
       - name: Install
         run: |
-          brew install --cask mingo023/tap/zoes
+          brew install --cask usezoes/tap/zoes
           test -d /Applications/Zoes.app
           spctl -a -vv /Applications/Zoes.app
           test "$(readlink "$(command -v zoes)")" = /Applications/Zoes.app/Contents/Library/Helpers/AnywhereDaemon.app/Contents/MacOS/pocketd
@@ -36,9 +36,9 @@ jobs:
       - name: Audit
         if: matrix.os == 'macos-15'
         run: |
-          brew trust mingo023/tap
-          brew style mingo023/tap
-          brew audit --cask --strict --online mingo023/tap/zoes
+          brew trust usezoes/tap
+          brew style usezoes/tap
+          brew audit --cask --strict --online usezoes/tap/zoes
 
       # Not `open`: with no one to click, the first-launch Gatekeeper prompt hangs it. spctl above already checked the signature.
       - name: Open

@@ -1,7 +1,7 @@
 # Homebrew tap for Zoes
 
 ```sh
-brew install --cask mingo023/tap/zoes
+brew install --cask usezoes/tap/zoes
 ```
 
 This installs [Zoes](https://zoes.dev) into `/Applications` and puts the `zoes` command on your `PATH`. Using the full name also trusts this cask, which Homebrew 6 requires for a tap outside Homebrew. The app updates itself; `brew upgrade` leaves it alone unless you pass `--greedy`.

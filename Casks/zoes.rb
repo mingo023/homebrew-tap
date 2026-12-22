@@ -2,7 +2,7 @@ cask "zoes" do
   version "0.1.101"
   sha256 "fb25d43402fc62a1de55c7ecbbd812ecacfd26de3bd0c612b83f8aae8be8f9b9"
 
-  url "https://github.com/mingo023/zoes/releases/download/v#{version}/Zoes.dmg"
+  url "https://github.com/usezoes/zoes/releases/download/v#{version}/Zoes.dmg"
   name "Zoes"
   desc "Mission control for coding agents"
   homepage "https://zoes.dev/"

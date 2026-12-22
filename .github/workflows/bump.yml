@@ -25,9 +25,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh release view --repo mingo023/zoes --json tagName -q .tagName)
+          tag=$(gh release view --repo usezoes/zoes --json tagName -q .tagName)
           version=${tag#v}
-          sha=$(gh release download "$tag" --repo mingo023/zoes --pattern Zoes.dmg.sha256 --output - | cut -d' ' -f1)
+          sha=$(gh release download "$tag" --repo usezoes/zoes --pattern Zoes.dmg.sha256 --output - | cut -d' ' -f1)
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad version: $version" >&2; exit 1; }
           [[ $sha =~ ^[0-9a-f]{64}$ ]] || { echo "bad sha256: $sha" >&2; exit 1; }
           sed -i -E "s/^  version \".*\"$/  version \"$version\"/; s/^  sha256 \".*\"$/  sha256 \"$sha\"/" Casks/zoes.rb
